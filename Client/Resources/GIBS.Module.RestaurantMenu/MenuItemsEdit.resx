@@ -147,7 +147,7 @@
   <data name="Label.AddMenuOption" xml:space="preserve">
     <value>Add Menu Option</value>
   </data>
-  <data name="Label.Attributes.Text" xml:space="preserve">
+  <data name="Label.Attributes" xml:space="preserve">
     <value>Menu Item Attributes</value>
   </data>
   <data name="Label.Calories" xml:space="preserve">
