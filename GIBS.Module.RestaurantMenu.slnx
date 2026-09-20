@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/_Oqtane/">
+    <Project Path="../oqtane.framework-6.1.2-Source/Oqtane.Client/Oqtane.Client.csproj">
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
+    <Project Path="../oqtane.framework-6.1.2-Source/Oqtane.Server/Oqtane.Server.csproj">
+      <Build Project="false" />
+    </Project>
+    <Project Path="../oqtane.framework-6.1.2-Source/Oqtane.Shared/Oqtane.Shared.csproj">
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
+  </Folder>
+  <Project Path="Client/GIBS.Module.RestaurantMenu.Client.csproj" />
+  <Project Path="Package/GIBS.Module.RestaurantMenu.Package.csproj" />
+  <Project Path="Server/GIBS.Module.RestaurantMenu.Server.csproj" />
+  <Project Path="Shared/GIBS.Module.RestaurantMenu.Shared.csproj" />
+</Solution>
