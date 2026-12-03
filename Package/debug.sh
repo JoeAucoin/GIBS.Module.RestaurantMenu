@@ -1,12 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -e
+cd -- "$(dirname -- "$0")"
 
-TargetFramework=$1
-ProjectName=$2
+TargetFramework=${1:?Target framework is required.}
+ProjectName=${2:?Project name is required.}
 
-cp -f "../Client/bin/Debug/$TargetFramework/$ProjectName$.Client.Oqtane.dll" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -f "../Client/bin/Debug/$TargetFramework/$ProjectName$.Client.Oqtane.pdb" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -f "../Server/bin/Debug/$TargetFramework/$ProjectName$.Server.Oqtane.dll" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -f "../Server/bin/Debug/$TargetFramework/$ProjectName$.Server.Oqtane.pdb" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -f "../Shared/bin/Debug/$TargetFramework/$ProjectName$.Shared.Oqtane.dll" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -f "../Shared/bin/Debug/$TargetFramework/$ProjectName$.Shared.Oqtane.pdb" "../../oqtane.framework-6.1.2-Source/Oqtane.Server/bin/Debug/$TargetFramework/"
-cp -rf "../Server/wwwroot/"* "../../oqtane.framework-6.1.2-Source/Oqtane.Server/wwwroot/"
+for Project in Client Server Shared; do
+    cp -f "../$Project/bin/Debug/$TargetFramework/$ProjectName.$Project.Oqtane.dll" "../../oqtane.framework/Oqtane.Server/bin/Debug/$TargetFramework/"
+    cp -f "../$Project/bin/Debug/$TargetFramework/$ProjectName.$Project.Oqtane.pdb" "../../oqtane.framework/Oqtane.Server/bin/Debug/$TargetFramework/"
+done
+cp -rf ../Server/wwwroot/. "../../oqtane.framework/Oqtane.Server/wwwroot/"

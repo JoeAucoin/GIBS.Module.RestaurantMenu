@@ -1,6 +1,5 @@
 ﻿@using GIBS.Module.RestaurantMenu.Models
 @using GIBS.Module.RestaurantMenu.Services
-@using Microsoft.AspNetCore.Components.Forms
 @using Oqtane.Modules.Controls
 @using Oqtane.UI
 @using System.Linq
@@ -19,7 +18,7 @@
 
 @if (_menuItem != null)
 {
-    <EditForm Model="_menuItem" OnValidSubmit="SaveMenuItem" class="@(_validated ? "was-validated" : "needs-validation")" novalidate>
+    <Microsoft.AspNetCore.Components.Forms.EditForm Model="_menuItem" OnValidSubmit="SaveMenuItem" class="@(_validated ? "was-validated" : "needs-validation")" novalidate>
         <div class="container">
             <div class="row mb-1 align-items-center">
                 <Label Class="col-sm-3" For="restaurantMenuId" HelpText="Select the menu for this item." ResourceKey="Label.Menu" />
@@ -175,7 +174,7 @@
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="attr_@attr.AttributeId"
                                            value="@attr.AttributeId"
-                                           @onchange="e => OnAttributeChecked(attr.AttributeId, e.Value is bool b && b)" 
+                                           @onchange="@(e => OnAttributeChecked(attr.AttributeId, e.Value is bool b && b))"
                                            checked="@_selectedAttributeIds.Contains(attr.AttributeId)" />
                                     <label class="form-check-label" for="attr_@attr.AttributeId">@attr.AttributeName</label>
                                 </div>
@@ -328,7 +327,7 @@
             <hr />
             <AuditInfo CreatedBy="@_menuItem.CreatedBy" CreatedOn="@_menuItem.CreatedOn" ModifiedBy="@_menuItem.ModifiedBy" ModifiedOn="@_menuItem.ModifiedOn"></AuditInfo>
         }
-    </EditForm>
+    </Microsoft.AspNetCore.Components.Forms.EditForm>
 }
 else
 {

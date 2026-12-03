@@ -1,11 +1,23 @@
 @echo off
-set TargetFramework=%1
-set ProjectName=%2
+setlocal
+cd /d "%~dp0"
+set "TargetFramework=%~1"
+set "ProjectName=%~2"
 
-XCOPY "..\Client\bin\Debug\%TargetFramework%\%ProjectName%.Client.Oqtane.dll" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Client\bin\Debug\%TargetFramework%\%ProjectName%.Client.Oqtane.pdb" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Server\bin\Debug\%TargetFramework%\%ProjectName%.Server.Oqtane.dll" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Server\bin\Debug\%TargetFramework%\%ProjectName%.Server.Oqtane.pdb" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Shared\bin\Debug\%TargetFramework%\%ProjectName%.Shared.Oqtane.dll" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Shared\bin\Debug\%TargetFramework%\%ProjectName%.Shared.Oqtane.pdb" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
-XCOPY "..\Server\wwwroot\*" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\wwwroot\" /Y /S /I
+if not defined TargetFramework (
+    echo Target framework is required. 1>&2
+    exit /b 1
+)
+if not defined ProjectName (
+    echo Project name is required. 1>&2
+    exit /b 1
+)
+
+for %%P in (Client Server Shared) do (
+    XCOPY "..\%%P\bin\Debug\%TargetFramework%\%ProjectName%.%%P.Oqtane.dll" "..\..\oqtane.framework\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
+    if errorlevel 1 exit /b 1
+    XCOPY "..\%%P\bin\Debug\%TargetFramework%\%ProjectName%.%%P.Oqtane.pdb" "..\..\oqtane.framework\Oqtane.Server\bin\Debug\%TargetFramework%\" /Y
+    if errorlevel 1 exit /b 1
+)
+XCOPY "..\Server\wwwroot\*" "..\..\oqtane.framework\Oqtane.Server\wwwroot\" /Y /S /I
+if errorlevel 1 exit /b %errorlevel%
